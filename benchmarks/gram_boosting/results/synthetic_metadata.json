@@ -1,0 +1,39 @@
+{
+  "python_version": "3.12.12",
+  "numpy_version": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cores": 32,
+  "cases": [
+    {
+      "n_time_points": 100,
+      "n_coefficients": 3,
+      "n_targets": 1
+    },
+    {
+      "n_time_points": 1000,
+      "n_coefficients": 50,
+      "n_targets": 1
+    },
+    {
+      "n_time_points": 1000,
+      "n_coefficients": 50,
+      "n_targets": 10
+    },
+    {
+      "n_time_points": 1000,
+      "n_coefficients": 450,
+      "n_targets": 1
+    },
+    {
+      "n_time_points": 1000,
+      "n_coefficients": 500,
+      "n_targets": 1
+    }
+  ],
+  "repetitions": 3,
+  "delta": 0.025,
+  "random_seed_base": 20261210,
+  "numba_warmup_seconds_excluded": 0.5922026000916958
+}

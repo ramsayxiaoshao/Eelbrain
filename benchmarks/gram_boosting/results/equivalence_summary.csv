@@ -1,0 +1,16 @@
+experiment_id,repetition,max_abs_weight_difference_independent,max_abs_weight_difference_shared,relative_weight_error_independent,relative_weight_error_shared,max_abs_weight_difference_optimized,relative_weight_error_optimized,path_agreement_independent,path_agreement_shared,path_agreement_optimized
+synthetic_t100_p3_c1,1,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t100_p3_c1,2,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t100_p3_c1,3,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p50_c1,1,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p50_c1,2,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p50_c1,3,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p50_c10,1,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p50_c10,2,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p50_c10,3,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p450_c1,1,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p450_c1,2,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p450_c1,3,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p500_c1,1,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p500_c1,2,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True
+synthetic_t1000_p500_c1,3,0.0,0.0,0.0,0.0,0.0,0.0,True,True,True

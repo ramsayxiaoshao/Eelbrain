@@ -1,0 +1,211 @@
+{
+  "dataset_root": "D:\\dataset\\ds007870",
+  "predictor_root": "D:\\dataset\\ds007870\\derivatives\\predictors",
+  "participant": "sub-01",
+  "story": "1",
+  "model": "gammatone-8 + gammatone-on-8 + word + phoneme + lstm-m4-s000-c6a9d15b08449-phone-magnitude + lstm-m4-s000-c6a9d15b08449-phone-change",
+  "response": {
+    "type": "NDVar",
+    "shape": [
+      1,
+      3801,
+      11281
+    ],
+    "dimensions": [
+      {
+        "name": "case",
+        "length": 1,
+        "adjacency_type": "none"
+      },
+      {
+        "name": "source",
+        "length": 3801,
+        "adjacency_type": "custom"
+      },
+      {
+        "name": "time",
+        "length": 11281,
+        "adjacency_type": "grid"
+      }
+    ],
+    "n_segments": 1,
+    "n_scalar_rows": 3801,
+    "n_times_first_segment": 11281,
+    "sampling_rate_hz": 50.0
+  },
+  "predictors": [
+    {
+      "type": "NDVar",
+      "shape": [
+        1,
+        8,
+        11281
+      ],
+      "dimensions": [
+        {
+          "name": "case",
+          "length": 1,
+          "adjacency_type": "none"
+        },
+        {
+          "name": "frequency",
+          "length": 8,
+          "adjacency_type": "grid"
+        },
+        {
+          "name": "time",
+          "length": 11281,
+          "adjacency_type": "grid"
+        }
+      ],
+      "n_segments": 1,
+      "n_scalar_rows": 8,
+      "n_times_first_segment": 11281,
+      "sampling_rate_hz": 50.0,
+      "name": "gammatone-8"
+    },
+    {
+      "type": "NDVar",
+      "shape": [
+        1,
+        8,
+        11281
+      ],
+      "dimensions": [
+        {
+          "name": "case",
+          "length": 1,
+          "adjacency_type": "none"
+        },
+        {
+          "name": "frequency",
+          "length": 8,
+          "adjacency_type": "grid"
+        },
+        {
+          "name": "time",
+          "length": 11281,
+          "adjacency_type": "grid"
+        }
+      ],
+      "n_segments": 1,
+      "n_scalar_rows": 8,
+      "n_times_first_segment": 11281,
+      "sampling_rate_hz": 50.0,
+      "name": "gammatone-on-8"
+    },
+    {
+      "type": "NDVar",
+      "shape": [
+        1,
+        11281
+      ],
+      "dimensions": [
+        {
+          "name": "case",
+          "length": 1,
+          "adjacency_type": "none"
+        },
+        {
+          "name": "time",
+          "length": 11281,
+          "adjacency_type": "grid"
+        }
+      ],
+      "n_segments": 1,
+      "n_scalar_rows": 1,
+      "n_times_first_segment": 11281,
+      "sampling_rate_hz": 50.0,
+      "name": "lstm-m4-s000-c6a9d15b08449-phone-change"
+    },
+    {
+      "type": "NDVar",
+      "shape": [
+        1,
+        11281
+      ],
+      "dimensions": [
+        {
+          "name": "case",
+          "length": 1,
+          "adjacency_type": "none"
+        },
+        {
+          "name": "time",
+          "length": 11281,
+          "adjacency_type": "grid"
+        }
+      ],
+      "n_segments": 1,
+      "n_scalar_rows": 1,
+      "n_times_first_segment": 11281,
+      "sampling_rate_hz": 50.0,
+      "name": "lstm-m4-s000-c6a9d15b08449-phone-magnitude"
+    },
+    {
+      "type": "NDVar",
+      "shape": [
+        1,
+        11281
+      ],
+      "dimensions": [
+        {
+          "name": "case",
+          "length": 1,
+          "adjacency_type": "none"
+        },
+        {
+          "name": "time",
+          "length": 11281,
+          "adjacency_type": "grid"
+        }
+      ],
+      "n_segments": 1,
+      "n_scalar_rows": 1,
+      "n_times_first_segment": 11281,
+      "sampling_rate_hz": 50.0,
+      "name": "phoneme"
+    },
+    {
+      "type": "NDVar",
+      "shape": [
+        1,
+        11281
+      ],
+      "dimensions": [
+        {
+          "name": "case",
+          "length": 1,
+          "adjacency_type": "none"
+        },
+        {
+          "name": "time",
+          "length": 11281,
+          "adjacency_type": "grid"
+        }
+      ],
+      "n_segments": 1,
+      "n_scalar_rows": 1,
+      "n_times_first_segment": 11281,
+      "sampling_rate_hz": 50.0,
+      "name": "word"
+    }
+  ],
+  "n_predictor_channels": 20,
+  "tstart_seconds": 0.0,
+  "tstop_seconds": 0.5,
+  "estimator_original": {
+    "error": "l1",
+    "basis": 0.05,
+    "basis_window": "hamming",
+    "delta": 0.005,
+    "mindelta": null,
+    "selective_stopping": 1,
+    "partitions": 4,
+    "split": "time",
+    "scheme": "k-fold",
+    "validate": null,
+    "test": 1
+  },
+  "fit_executed": false
+}

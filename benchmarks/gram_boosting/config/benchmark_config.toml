@@ -1,0 +1,34 @@
+[benchmark]
+experiment_id = "gram_l2_m4_phone_story1_sub01_v1"
+random_seed = 20261210
+repetitions = 3
+timeout_seconds = 1800
+dtype = "float64"
+
+[data]
+dataset_root = "D:/dataset/ds007870"
+predictor_root = "D:/dataset/ds007870/derivatives/predictors"
+participant = "sub-01"
+story = "1"
+m4_checkpoint_tag = "c6a9d15b08449"
+m4_layer = "phone"
+
+[model]
+sampling_rate_hz = 50.0
+tstart_seconds = 0.0
+tstop_seconds = 0.5
+partitions = 4
+selective_stopping = 1
+error = "l2"
+delta = 0.005
+mindelta = 0.005
+basis_seconds = 0.05
+basis_window = "hamming"
+
+[experiments]
+target_counts = [1, 8, 32, 128, 512]
+priority_target_counts = [1, 8, 32]
+include_all_vertices = false
+
+[output]
+directory = "benchmarks/gram_boosting/results"
