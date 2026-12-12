@@ -68,5 +68,14 @@ python benchmarks/gram_boosting/scripts/plot_results.py
 
 The current V0–V3 conclusions and limitations are in
 `reports/benchmark_report.md`. Real benchmarks use the unmodified installed
-Eelbrain 0.43.0b6 Cython solver as V0 because this machine does not currently
-have the MSVC build tools required to compile the local checkout.
+Eelbrain 0.43.0b6 Cython solver as V0.
+
+The solver/compiler/workload-controlled Claude comparison is isolated in
+`controlled/`. See `controlled/controlled_report.md` for the boundary correction,
+compiled Claude Cython comparison and 64/1024-target results.
+The ds007870 story-1 M4 current-word/audio-envelope comparison is documented in
+`controlled/real_data_report.md`.
+
+The production-shaped sub-01 all-stories source-MEG comparison with baseline +
+M4 current-word predictors is in
+`reports/real_allstories_current_word_report.md`.

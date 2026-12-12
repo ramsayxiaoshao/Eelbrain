@@ -1,0 +1,228 @@
+{
+  "metadata": {
+    "source_data": "results\\real_data_m4_current_word_audio.npz",
+    "source_data_sha256": "38b9de9f1903493c6b6f6fafa721ff1bac9305bde3ddc1aa73202df75b4c1f4e",
+    "source_metadata": {
+      "dataset": "ds007870",
+      "participant_context": "sub-01",
+      "story": "1",
+      "response": {
+        "code": "1~gammatone-1",
+        "interpretation": "story-1 gammatone-1 audio envelope; stimulus-derived, not a participant-specific neural response"
+      },
+      "predictors": [
+        "1~lstm-m4-s000-c6a9d15b08449-current-word-magnitude",
+        "1~lstm-m4-s000-c6a9d15b08449-current-word-change"
+      ],
+      "source_files": [
+        {
+          "path": "D:\\dataset\\ds007870\\derivatives\\predictors\\1~lstm-m4-s000-c6a9d15b08449-current-word-magnitude.pickle",
+          "sha256": "c3e7bc8786a8e8793588688cd24497ad31abba980ff483b493905045ea1c1679"
+        },
+        {
+          "path": "D:\\dataset\\ds007870\\derivatives\\predictors\\1~lstm-m4-s000-c6a9d15b08449-current-word-change.pickle",
+          "sha256": "a41113b9b8160b9c4f9d8995dda0019ec3acc9cf5b488a70997a542a543ddb17"
+        },
+        {
+          "path": "D:\\dataset\\ds007870\\derivatives\\predictors\\1~gammatone-1.pickle",
+          "sha256": "0e66e33acff776de49c915eeac4fdf095d2e73c38ff786cf200291dc08f403d1"
+        }
+      ],
+      "sampling_rate_hz": 50.0,
+      "basis_seconds": 0.05,
+      "basis_window": "hamming",
+      "normalization": "Eelbrain DeconvolutionData.normalize('l2')",
+      "eelbrain_version": "0.43.0b6",
+      "x_shape": [
+        2,
+        11230
+      ],
+      "y_shape": [
+        1,
+        11230
+      ]
+    },
+    "boundary_contract": {
+      "train_score": [
+        0,
+        7861
+      ],
+      "validation_score": [
+        7861,
+        9545
+      ],
+      "test_score": [
+        9545,
+        11230
+      ],
+      "train_design_start": 0,
+      "validation_design_start": 0
+    },
+    "warmup_excluded": {
+      "v3_seconds": 0.19152029999531806,
+      "full_and_implicit_seconds": 0.031056500039994717
+    },
+    "eelbrain_version": "0.43.0b6",
+    "python_version": "3.12.12",
+    "numpy_version": "2.5.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "threads": 32
+  },
+  "rows": [
+    {
+      "dataset_sha256": "38b9de9f1903493c6b6f6fafa721ff1bac9305bde3ddc1aa73202df75b4c1f4e",
+      "workload": "real_m4_current_word_audio_envelope",
+      "n_times": 11230,
+      "n_predictors": 2,
+      "n_lags": 25,
+      "n_coefficients": 50,
+      "n_targets": 1,
+      "threads_requested": 32,
+      "algorithm": "original_eelbrain_cython",
+      "precision": "float64",
+      "selective_stopping": 0,
+      "delta": 0.005,
+      "repetitions": 5,
+      "setup_median_seconds": 0.0,
+      "loop_median_seconds": 0.05874969996511936,
+      "total_median_seconds": 0.05874969996511936,
+      "total_min_seconds": 0.03452640003524721,
+      "total_max_seconds": 0.058848399901762605,
+      "speedup_vs_original": 1.0,
+      "mean_applied_steps": null,
+      "status": "ok",
+      "detail": "failed_runs=0",
+      "max_abs_weight_difference": 0.0,
+      "relative_weight_error": 0.0,
+      "identical_target_count": 1,
+      "test_prediction_rmse": 0.9579869770166868,
+      "test_l2_error": 1546.3902961050653,
+      "heldout_pearson_r": 0.430219536989721,
+      "nonzero_coefficient_count": 25
+    },
+    {
+      "dataset_sha256": "38b9de9f1903493c6b6f6fafa721ff1bac9305bde3ddc1aa73202df75b4c1f4e",
+      "workload": "real_m4_current_word_audio_envelope",
+      "n_times": 11230,
+      "n_predictors": 2,
+      "n_lags": 25,
+      "n_coefficients": 50,
+      "n_targets": 1,
+      "threads_requested": 32,
+      "algorithm": "claude_cython_gram",
+      "precision": "float64",
+      "selective_stopping": 0,
+      "delta": 0.005,
+      "repetitions": 5,
+      "setup_median_seconds": 0.0010204999707639217,
+      "loop_median_seconds": 0.0016354999970644712,
+      "total_median_seconds": 0.0026789000257849693,
+      "total_min_seconds": 0.0024069000501185656,
+      "total_max_seconds": 0.0035202999133616686,
+      "speedup_vs_original": 21.930530964067824,
+      "mean_applied_steps": 178.0,
+      "status": "ok",
+      "detail": "",
+      "max_abs_weight_difference": 0.0,
+      "relative_weight_error": 0.0,
+      "identical_target_count": 1,
+      "test_prediction_rmse": 0.9579869770166868,
+      "test_l2_error": 1546.3902961050653,
+      "heldout_pearson_r": 0.430219536989721,
+      "nonzero_coefficient_count": 25
+    },
+    {
+      "dataset_sha256": "38b9de9f1903493c6b6f6fafa721ff1bac9305bde3ddc1aa73202df75b4c1f4e",
+      "workload": "real_m4_current_word_audio_envelope",
+      "n_times": 11230,
+      "n_predictors": 2,
+      "n_lags": 25,
+      "n_coefficients": 50,
+      "n_targets": 1,
+      "threads_requested": 32,
+      "algorithm": "codex_v3_numba",
+      "precision": "float64",
+      "selective_stopping": 0,
+      "delta": 0.005,
+      "repetitions": 5,
+      "setup_median_seconds": 0.0025609000585973263,
+      "loop_median_seconds": 0.001459099818021059,
+      "total_median_seconds": 0.00801560003310442,
+      "total_min_seconds": 0.007401100127026439,
+      "total_max_seconds": 0.06512810010463,
+      "speedup_vs_original": 7.329420096122956,
+      "mean_applied_steps": 178.0,
+      "status": "ok",
+      "detail": "",
+      "max_abs_weight_difference": 0.0,
+      "relative_weight_error": 0.0,
+      "identical_target_count": 1,
+      "test_prediction_rmse": 0.9579869770166868,
+      "test_l2_error": 1546.3902961050653,
+      "heldout_pearson_r": 0.430219536989721,
+      "nonzero_coefficient_count": 25
+    },
+    {
+      "dataset_sha256": "38b9de9f1903493c6b6f6fafa721ff1bac9305bde3ddc1aa73202df75b4c1f4e",
+      "workload": "real_m4_current_word_audio_envelope",
+      "n_times": 11230,
+      "n_predictors": 2,
+      "n_lags": 25,
+      "n_coefficients": 50,
+      "n_targets": 1,
+      "threads_requested": 32,
+      "algorithm": "codex_full_loop_numba",
+      "precision": "float64",
+      "selective_stopping": 0,
+      "delta": 0.005,
+      "repetitions": 5,
+      "setup_median_seconds": 0.0027459999546408653,
+      "loop_median_seconds": 0.00015740003436803818,
+      "total_median_seconds": 0.008420799858868122,
+      "total_min_seconds": 0.007344500161707401,
+      "total_max_seconds": 0.010761700104922056,
+      "speedup_vs_original": 6.9767362898726075,
+      "mean_applied_steps": 178.0,
+      "status": "ok",
+      "detail": "",
+      "max_abs_weight_difference": 0.0,
+      "relative_weight_error": 0.0,
+      "identical_target_count": 1,
+      "test_prediction_rmse": 0.9579869770166868,
+      "test_l2_error": 1546.3902961050653,
+      "heldout_pearson_r": 0.430219536989721,
+      "nonzero_coefficient_count": 25
+    },
+    {
+      "dataset_sha256": "38b9de9f1903493c6b6f6fafa721ff1bac9305bde3ddc1aa73202df75b4c1f4e",
+      "workload": "real_m4_current_word_audio_envelope",
+      "n_times": 11230,
+      "n_predictors": 2,
+      "n_lags": 25,
+      "n_coefficients": 50,
+      "n_targets": 1,
+      "threads_requested": 32,
+      "algorithm": "codex_implicit_design_numba",
+      "precision": "float64",
+      "selective_stopping": 0,
+      "delta": 0.005,
+      "repetitions": 5,
+      "setup_median_seconds": 0.001476700184866786,
+      "loop_median_seconds": 0.00010689999908208847,
+      "total_median_seconds": 0.0015964999329298735,
+      "total_min_seconds": 0.0015413998626172543,
+      "total_max_seconds": 0.0023207999765872955,
+      "speedup_vs_original": 36.79906196883,
+      "mean_applied_steps": 178.0,
+      "status": "ok",
+      "detail": "",
+      "max_abs_weight_difference": 0.0,
+      "relative_weight_error": 0.0,
+      "identical_target_count": 1,
+      "test_prediction_rmse": 0.9579869770166868,
+      "test_l2_error": 1546.3902961050653,
+      "heldout_pearson_r": 0.430219536989721,
+      "nonzero_coefficient_count": 25
+    }
+  ]
+}

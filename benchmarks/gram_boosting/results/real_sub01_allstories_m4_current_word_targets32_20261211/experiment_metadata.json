@@ -1,0 +1,103 @@
+{
+  "eelbrain_version": "0.43.0b6",
+  "eelbrain_git_commit": "fe0d3a432e6505199d38a52ec3c74e2d400002fe",
+  "python_version": "3.12.12",
+  "numpy_version": "2.5.5",
+  "numba_version": "0.68.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cores": 32,
+  "numba_warmup_seconds_excluded": 0.1828034999780357,
+  "dataset_root": "D:\\dataset\\ds007870",
+  "predictor_root": "D:\\dataset\\ds007870\\derivatives\\predictors",
+  "model": "gammatone-8 + gammatone-on-8 + word + phoneme + lstm-m4-s000-c6a9d15b08449-current-word-magnitude + lstm-m4-s000-c6a9d15b08449-current-word-change",
+  "epoch": "story",
+  "m4_layer": "current-word",
+  "target_selection": "first 32 source indices",
+  "response_shape": [
+    [
+      32,
+      11281
+    ],
+    [
+      32,
+      16066
+    ],
+    [
+      32,
+      10721
+    ],
+    [
+      32,
+      10556
+    ],
+    [
+      32,
+      11821
+    ],
+    [
+      32,
+      13551
+    ],
+    [
+      32,
+      11636
+    ],
+    [
+      32,
+      12556
+    ],
+    [
+      32,
+      16621
+    ],
+    [
+      32,
+      11651
+    ],
+    [
+      32,
+      14296
+    ]
+  ],
+  "settings": {
+    "sampling_rate_hz": 50,
+    "tstart_seconds": 0.0,
+    "tstop_seconds": 0.5,
+    "basis_seconds": 0.05,
+    "basis_window": "hamming",
+    "partitions": 4,
+    "selective_stopping": 1,
+    "error": "l2",
+    "delta": 0.005,
+    "mindelta": 0.005
+  },
+  "equivalence": {
+    "max_abs_weight_difference_independent": 1.734723475976807e-18,
+    "max_abs_weight_difference_shared": 1.734723475976807e-18,
+    "relative_weight_error_independent": 1.0304002477915487e-17,
+    "relative_weight_error_shared": 1.0304002477915487e-17,
+    "max_abs_weight_difference_optimized": 1.734723475976807e-18,
+    "relative_weight_error_optimized": 1.0304002477915487e-17,
+    "prediction_rmse_independent": 2.823815872343061e-19,
+    "prediction_rmse_shared": 2.823815872343061e-19,
+    "prediction_rmse_optimized": 2.823815872343061e-19,
+    "path_agreement_independent": true,
+    "path_agreement_shared": true,
+    "path_agreement_optimized": true,
+    "failure_agreement_independent": true,
+    "failure_agreement_shared": true,
+    "failure_agreement_optimized": true,
+    "n_failed_original_runs": 2,
+    "n_failed_independent_runs": 2,
+    "n_failed_shared_runs": 2,
+    "n_failed_optimized_runs": 2,
+    "held_out_r_max_abs_difference_independent": 1.4094628242311558e-18,
+    "held_out_r_max_abs_difference_shared": 1.4094628242311558e-18,
+    "held_out_r_max_abs_difference_optimized": 1.4094628242311558e-18,
+    "l2_proportion_explained_max_abs_difference_independent": 0.0,
+    "l2_proportion_explained_max_abs_difference_shared": 0.0,
+    "l2_proportion_explained_max_abs_difference_optimized": 0.0
+  },
+  "path_mismatches": []
+}

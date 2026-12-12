@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import argparse
 import csv
-from importlib.metadata import version
 import json
-from math import prod
 import os
-from pathlib import Path
 import platform
 import sys
+from importlib.metadata import version
+from pathlib import Path
 from time import perf_counter, strftime, time
 
 import numpy as np
@@ -18,27 +17,35 @@ import numpy as np
 DATASET_ROOT = Path("D:/dataset/ds007870")
 SPEECH_MODELS_ROOT = Path("C:/linux_project/speech-models")
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
-MODEL = "gammatone-8 + gammatone-on-8 + word + phoneme + lstm-m4-s000-c6a9d15b08449-phone-magnitude + lstm-m4-s000-c6a9d15b08449-phone-change"
+MODEL_TEMPLATE = "gammatone-8 + gammatone-on-8 + word + phoneme + lstm-m4-s000-c6a9d15b08449-{layer}-magnitude + lstm-m4-s000-c6a9d15b08449-{layer}-change"
 
 sys.path.insert(0, str(SPEECH_MODELS_ROOT))
 
-import eelbrain  # noqa: E402
-from eelbrain._trf._boosting import Boosting as EelbrainBoosting, SplitResult, package_splits  # noqa: E402
-from eelbrain._trf._boosting_opt import boosting_fit  # noqa: E402
-from eelbrain._trf.shared import DeconvolutionData, lag_window, split_data  # noqa: E402
-from pipeline import Appleseed  # noqa: E402
+from eelbrain._trf._boosting_opt import boosting_fit
+from pipeline import Appleseed
+
+import eelbrain
+from eelbrain._trf._boosting import Boosting as EelbrainBoosting
+from eelbrain._trf._boosting import SplitResult, package_splits
+from eelbrain._trf.shared import DeconvolutionData, lag_window, split_data
 
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from benchmarks.gram_boosting.implementations import (  # noqa: E402
+from benchmarks.gram_boosting.implementations import (
     NUMBA_AVAILABLE,
     fit_gram_boosting,
     fit_shared_partitioned_gram_boosting,
     fit_shared_partitioned_optimized_gram_boosting,
     warm_up_numba,
 )
-from benchmarks.gram_boosting.implementations.eelbrain_design import lag_design, partitioned_problem, rows_for_segments  # noqa: E402
-from benchmarks.gram_boosting.implementations.gram_boosting import precompute_gram_statistics  # noqa: E402
+from benchmarks.gram_boosting.implementations.eelbrain_design import (
+    lag_design,
+    partitioned_problem,
+    rows_for_segments,
+)
+from benchmarks.gram_boosting.implementations.gram_boosting import (
+    precompute_gram_statistics,
+)
 
 
 def _write_csv(path: Path, rows: list[dict]) -> None:
@@ -115,37 +122,61 @@ def _make_evaluator(
     return fit
 
 
+def _evaluate_fit_with_flat_prediction(fit: EelbrainBoosting) -> object:
+    """Evaluate while retaining flat predictions for ragged story data."""
+    try:
+        return fit.evaluate_fit(debug=True)
+    except NotImplementedError as error:
+        if "package_y_like() for ragged data" not in str(error):
+            raise
+        return fit.evaluate_fit()
+
+
 def _to_array(value) -> np.ndarray:
     return np.asarray(getattr(value, "x", value), dtype=np.float64)
 
 
-def run(n_targets: int, output_directory: Path) -> dict:
+def run(
+        n_targets: int,
+        output_directory: Path,
+        epoch: str = "seg1",
+        m4_layer: str = "phone",
+) -> dict:
     """Run V0 through V3 for a fixed prefix of source vertices."""
     if not NUMBA_AVAILABLE:
         raise RuntimeError("V3 benchmark requires Numba; refusing to time the fallback")
     if n_targets not in {1, 8, 32, 128, 512}:
         raise ValueError("n_targets must be one of 1, 8, 32, 128, 512")
+    if epoch not in {"seg1", "story"}:
+        raise ValueError("epoch must be 'seg1' or 'story'")
+    if m4_layer not in {"phone", "current-word", "next-word"}:
+        raise ValueError("m4_layer must be 'phone', 'current-word', or 'next-word'")
+    model = MODEL_TEMPLATE.format(layer=m4_layer)
     output_directory.mkdir(parents=True, exist_ok=False)
     load_start = perf_counter()
     experiment = Appleseed(DATASET_ROOT, subject="01")
     job = experiment.load_trf_job(
-        MODEL,
+        model,
         0.0,
         0.5,
         estimator="boosting",
         samplingrate=50,
         filter_x="continuous",
         subject="01",
-        epoch="seg1",
+        epoch=epoch,
         raw="ica-20",
         src="ico-4",
         inv="fixed-6-MNE-0",
         parc="ftp",
     )
     data_loading_seconds = perf_counter() - load_start
-    if n_targets > len(job.y.source):
-        raise ValueError(f"requested {n_targets} targets, only {len(job.y.source)} available")
-    y = job.y.sub(source=slice(0, n_targets))
+    response0 = job.y[0] if isinstance(job.y, list) else job.y
+    if n_targets > len(response0.source):
+        raise ValueError(f"requested {n_targets} targets, only {len(response0.source)} available")
+    if isinstance(job.y, list):
+        y = [segment.sub(source=slice(0, n_targets)) for segment in job.y]
+    else:
+        y = job.y.sub(source=slice(0, n_targets))
 
     preparation_start = perf_counter()
     data = DeconvolutionData(job.xs, y)
@@ -422,10 +453,10 @@ def run(n_targets: int, output_directory: Path) -> dict:
     independent_fit = _make_evaluator(data, splits, independent_hs, independent_failed, independent_total_seconds)
     shared_fit = _make_evaluator(data, splits, shared_hs, shared_failed, shared_total_seconds)
     optimized_fit = _make_evaluator(data, splits, optimized_hs, optimized_failed, optimized_total_seconds)
-    original_result = original_fit.evaluate_fit(debug=True)
-    independent_result = independent_fit.evaluate_fit(debug=True)
-    shared_result = shared_fit.evaluate_fit(debug=True)
-    optimized_result = optimized_fit.evaluate_fit(debug=True)
+    original_result = _evaluate_fit_with_flat_prediction(original_fit)
+    independent_result = _evaluate_fit_with_flat_prediction(independent_fit)
+    shared_result = _evaluate_fit_with_flat_prediction(shared_fit)
+    optimized_result = _evaluate_fit_with_flat_prediction(optimized_fit)
     prediction_rmse_independent = float(np.sqrt(np.mean(np.square(independent_fit.y_pred - original_fit.y_pred))))
     prediction_rmse_shared = float(np.sqrt(np.mean(np.square(shared_fit.y_pred - original_fit.y_pred))))
     prediction_rmse_optimized = float(np.sqrt(np.mean(np.square(optimized_fit.y_pred - original_fit.y_pred))))
@@ -442,10 +473,10 @@ def run(n_targets: int, output_directory: Path) -> dict:
     mean_shared_iterations = float(np.mean([[len(result.retained_path) for result in split] for split in shared_results]))
     mean_optimized_iterations = float(np.mean([[len(result.retained_path) for result in split] for split in optimized_results]))
     common = {
-        "experiment_id": f"real_sub01_story1_m4_phone_targets{n_targets}",
+        "experiment_id": f"real_sub01_{'allstories' if epoch == 'story' else 'story1'}_m4_{m4_layer.replace('-', '_')}_targets{n_targets}",
         "dataset": "ds007870",
         "participant": "sub-01",
-        "story": "1",
+        "story": "all" if epoch == "story" else "1",
         "loss": "l2",
         "n_time_points": data.n_times_flat,
         "n_predictor_channels": len(data.x.flat),
@@ -543,9 +574,11 @@ def run(n_targets: int, output_directory: Path) -> dict:
         "numba_warmup_seconds_excluded": numba_warmup_seconds,
         "dataset_root": str(DATASET_ROOT),
         "predictor_root": str(DATASET_ROOT / "derivatives" / "predictors"),
-        "model": MODEL,
+        "model": model,
+        "epoch": epoch,
+        "m4_layer": m4_layer,
         "target_selection": f"first {n_targets} source indices",
-        "response_shape": list(y.shape),
+        "response_shape": [list(segment.shape) for segment in y] if isinstance(y, list) else list(y.shape),
         "settings": {"sampling_rate_hz": 50, "tstart_seconds": 0.0, "tstop_seconds": 0.5, "basis_seconds": 0.05, "basis_window": "hamming", "partitions": 4, "selective_stopping": 1, "error": "l2", "delta": 0.005, "mindelta": 0.005},
         "equivalence": equivalence,
         "path_mismatches": path_mismatches[:10],
@@ -575,14 +608,18 @@ def run(n_targets: int, output_directory: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--targets", type=int, default=1)
+    parser.add_argument("--epoch", choices=("seg1", "story"), default="seg1")
+    parser.add_argument("--m4-layer", choices=("phone", "current-word", "next-word"), default="phone")
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()
     if arguments.output is None:
         stamp = strftime("%Y%m%d-%H%M%S")
-        output = REPOSITORY_ROOT / "benchmarks" / "gram_boosting" / "results" / f"real_sub01_story1_targets{arguments.targets}_{stamp}"
+        story = "allstories" if arguments.epoch == "story" else "story1"
+        layer = arguments.m4_layer.replace("-", "_")
+        output = REPOSITORY_ROOT / "benchmarks" / "gram_boosting" / "results" / f"real_sub01_{story}_m4_{layer}_targets{arguments.targets}_{stamp}"
     else:
         output = arguments.output
-    print(json.dumps(run(arguments.targets, output), indent=2))
+    print(json.dumps(run(arguments.targets, output, arguments.epoch, arguments.m4_layer), indent=2))
 
 
 if __name__ == "__main__":

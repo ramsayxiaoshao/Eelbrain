@@ -1,0 +1,7 @@
+results/data_*.npz
+results/*_weights.npz
+results/real_data*.npz
+claude_gram_opt.c
+claude_gram_opt*.pyd
+build/
+__pycache__/
